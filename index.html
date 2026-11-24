@@ -4,11 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Monica S. | Software Developer Portfolio</title>
-    <meta name="description" content="Monica S. - B.Sc. Mathematics with Computer Applications student and aspiring software developer. Explore my skills, projects and training.">
 
     <style>
+        :root {
+            --bg: #080b10;
+            --card: #111821;
+            --gold: #f5bd45;
+            --blue: #38bdf8;
+            --white: #f8fafc;
+            --muted: #aab4c2;
+            --border: #293542;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -17,245 +25,303 @@
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #0b1120;
-            color: #e2e8f0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--white);
             line-height: 1.7;
         }
 
-        :root {
-            --blue: #38bdf8;
-            --card: #151f32;
-            --muted: #94a3b8;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
         header {
-            background: #0f172a;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            border-bottom: 1px solid #25334a;
-        }
-
-        .logo {
-            color: var(--blue);
-            font-size: 23px;
-            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 11, 16, 0.96);
+            border-bottom: 1px solid var(--border);
         }
 
         nav {
+            min-height: 75px;
             display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        nav a {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--gold);
         }
 
-        nav a:hover {
+        .logo span {
             color: var(--blue);
         }
 
-        .hero {
-            min-height: 470px;
-            padding: 110px 10%;
+        .nav-links {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: linear-gradient(120deg, #0f172a, #14243b);
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            padding: 75px 0;
+            background:
+                radial-gradient(circle at 85% 30%, #123047 0%, transparent 35%),
+                radial-gradient(circle at 10% 90%, #33250d 0%, transparent 30%);
+        }
+
+        .hero-content {
+            max-width: 760px;
         }
 
         .hero h1 {
-            font-size: clamp(35px, 6vw, 55px);
-            color: white;
+            font-size: clamp(42px, 7vw, 68px);
+            line-height: 1.2;
             margin: 12px 0;
         }
 
         .hero h1 span {
-            color: var(--blue);
+            color: var(--gold);
         }
 
-        .tagline {
+        .hero h2 {
             color: var(--blue);
-            font-size: 18px;
-            font-weight: 600;
+            font-size: 27px;
+            margin: 12px 0;
         }
 
         .hero p {
-            max-width: 650px;
             color: var(--muted);
-            margin: 12px 0;
+            font-size: 17px;
+            max-width: 650px;
         }
 
         .buttons {
             display: flex;
-            gap: 15px;
             flex-wrap: wrap;
-            margin-top: 25px;
+            gap: 15px;
+            margin-top: 28px;
         }
 
         .btn {
             display: inline-block;
-            padding: 11px 23px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 9px;
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            font-weight: bold;
             transition: 0.3s;
         }
 
-        .primary {
-            background: var(--blue);
-            color: #0b1120;
-        }
-
-        .secondary {
-            border: 1px solid var(--blue);
-            color: var(--blue);
+        .btn.primary {
+            background: var(--gold);
+            color: #111;
+            border-color: var(--gold);
         }
 
         .btn:hover {
             transform: translateY(-3px);
-            opacity: 0.85;
+            box-shadow: 0 5px 20px #38bdf833;
         }
 
+        /* SECTIONS */
         section {
-            padding: 75px 10%;
-            scroll-margin-top: 70px;
+            padding: 75px 0;
         }
 
         .section-title {
-            font-size: 30px;
-            color: white;
-            margin-bottom: 12px;
-        }
-
-        .section-title span {
-            color: var(--blue);
-        }
-
-        .underline {
-            width: 55px;
-            height: 3px;
-            background: var(--blue);
+            font-size: 32px;
+            color: var(--gold);
             margin-bottom: 30px;
         }
 
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 3px;
+            background: var(--blue);
+            margin-top: 8px;
+        }
+
         .about-text {
-            max-width: 850px;
             color: var(--muted);
+            max-width: 850px;
+            font-size: 17px;
         }
 
-        .details {
-            margin-top: 22px;
+        /* SKILLS */
+        .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 15px;
-        }
-
-        .detail {
-            background: var(--card);
-            padding: 18px;
-            border-radius: 9px;
-            border: 1px solid #27364d;
-        }
-
-        .detail strong {
-            color: var(--blue);
-        }
-
-        .skills-grid, .projects-grid, .training-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 18px;
         }
 
-        .skill-card, .project-card, .training-card {
+        .skill-card {
             background: var(--card);
-            padding: 23px;
-            border-radius: 10px;
-            border: 1px solid #27364d;
+            border: 1px solid var(--border);
+            padding: 22px 12px;
+            text-align: center;
+            border-radius: 12px;
             transition: 0.3s;
         }
 
-        .skill-card:hover, .project-card:hover,
-        .training-card:hover {
+        .skill-card:hover {
             border-color: var(--blue);
             transform: translateY(-5px);
         }
 
-        .skill-card h3, .project-card h3,
-        .training-card h3 {
+        .skill-card h3 {
             color: var(--blue);
-            margin-bottom: 10px;
+            font-size: 18px;
         }
 
-        .skill-card p, .project-card p,
-        .training-card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .project-card .btn {
-            margin-top: 18px;
-            font-size: 13px;
-        }
-
-        .education-card {
+        /* EDUCATION & TRAINING */
+        .info-card {
             background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-card h3 {
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            color: var(--muted);
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
             padding: 25px;
-            border-left: 3px solid var(--blue);
-            border-radius: 8px;
+            transition: 0.3s;
         }
 
-        .education-card h3 {
-            color: white;
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
         }
 
-        .education-card p {
+        .project-card h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
             color: var(--muted);
+            margin-bottom: 18px;
         }
 
-        .contact-text {
+        .project-link {
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        .project-link:hover {
+            color: var(--gold);
+        }
+
+        /* CONTACT */
+        .contact-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 28px;
+            max-width: 700px;
+        }
+
+        .contact-card p {
+            margin: 12px 0;
             color: var(--muted);
-            margin-bottom: 20px;
+            overflow-wrap: anywhere;
         }
 
+        .contact-card a {
+            color: var(--blue);
+        }
+
+        .contact-card a:hover {
+            color: var(--gold);
+        }
+
+        /* FOOTER */
         footer {
+            border-top: 1px solid var(--border);
             text-align: center;
-            padding: 25px;
-            background: #0f172a;
+            padding: 25px 10px;
             color: var(--muted);
-            border-top: 1px solid #25334a;
-            font-size: 14px;
         }
 
-        @media(max-width: 650px) {
-            header {
-                justify-content: center;
+        footer span {
+            color: var(--gold);
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            .container {
+                width: 92%;
             }
 
             nav {
+                padding: 15px 0;
+                flex-direction: column;
+            }
+
+            .nav-links {
                 justify-content: center;
                 gap: 13px;
+                font-size: 14px;
             }
 
             .hero {
-                padding: 75px 7%;
+                min-height: auto;
+                padding: 65px 0;
+            }
+
+            .hero h2 {
+                font-size: 22px;
             }
 
             section {
-                padding: 55px 7%;
-            }
-
-            .section-title {
-                font-size: 26px;
+                padding: 55px 0;
             }
         }
     </style>
@@ -263,295 +329,254 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVBAR -->
     <header>
-        <div class="logo">Monica S.</div>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">
+                    <span>&lt;/&gt;</span> Monica S.
+                </a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
-            <a href="#training">Training</a>
-            <a href="#contact">Contact</a>
-        </nav>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#education">Education</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#training">Training</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
     </header>
 
-    <!-- Home -->
-    <div class="hero" id="home">
-        <p class="tagline">HELLO, WELCOME TO MY PORTFOLIO</p>
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <p>Hello, I'm</p>
 
-        <h1>Hi, I'm <span>Monica S.</span></h1>
+                <h1>Monica <span>S.</span></h1>
 
-        <h2>Aspiring Software Developer</h2>
-
-        <p>
-            B.Sc. Mathematics with Computer Applications student
-            passionate about programming, technology and
-            software development. Always eager to learn
-            and build meaningful projects.
-        </p>
-
-        <div class="buttons">
-            <a href="#projects" class="btn primary">
-                Explore My Projects
-            </a>
-
-            <a href="#contact" class="btn secondary">
-                Contact Me
-            </a>
-        </div>
-    </div>
-
-    <!-- About -->
-    <section id="about">
-        <h2 class="section-title">About <span>Me</span></h2>
-        <div class="underline"></div>
-
-        <p class="about-text">
-            I am a B.Sc. Mathematics with Computer Applications
-            student at Dwaraka Doss Goverdhan Doss Vaishnav College,
-            with a strong interest in software development.
-
-            I have been developing my technical skills through
-            Java programming, Python and hands-on projects.
-
-            I enjoy solving problems, exploring new technologies
-            and continuously improving my programming knowledge.
-            I am looking forward to beginning my professional
-            journey in the IT industry.
-        </p>
-
-        <div class="details">
-            <div class="detail">
-                <strong>Career Interest</strong>
-                <p>Software Development</p>
-            </div>
-
-            <div class="detail">
-                <strong>Education</strong>
                 <p>B.Sc. Mathematics with Computer Applications</p>
-            </div>
 
-            <div class="detail">
-                <strong>Location</strong>
-                <p>Chennai, Tamil Nadu</p>
-            </div>
+                <h2>Aspiring Software Developer</h2>
 
-            <div class="detail">
-                <strong>Career Level</strong>
-                <p>Fresher</p>
+                <p>
+                    A final-year undergraduate passionate about
+                    software development, programming and building
+                    practical solutions using technology.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="btn primary">
+                        View Projects
+                    </a>
+
+                    <a href="#contact" class="btn">
+                        Contact Me
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills -->
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+
+            <p class="about-text">
+                I'm a final-year B.Sc. Mathematics with Computer
+                Applications student interested in software
+                development and problem solving. I enjoy learning
+                new technologies, developing projects and
+                continuously improving my technical skills.
+            </p>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
     <section id="skills">
-        <h2 class="section-title">Technical <span>Skills</span></h2>
-        <div class="underline"></div>
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
 
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Java</h3>
-                <p>Core Java fundamentals and programming practice.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Python</h3>
-                <p>Python programming and data science fundamentals.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>HTML & CSS</h3>
-                <p>Building and styling responsive web pages.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Power BI</h3>
-                <p>Fundamentals of data visualization.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>GitHub</h3>
-                <p>Code management and project hosting.</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Problem Solving</h3>
-                <p>Logical thinking and analytical skills.</p>
+            <div class="skills-grid">
+                <div class="skill-card"><h3>Java</h3></div>
+                <div class="skill-card"><h3>Python</h3></div>
+                <div class="skill-card"><h3>HTML</h3></div>
+                <div class="skill-card"><h3>CSS</h3></div>
+                <div class="skill-card"><h3>JavaScript</h3></div>
+                <div class="skill-card"><h3>MySQL</h3></div>
+                <div class="skill-card"><h3>Power BI</h3></div>
+                <div class="skill-card"><h3>Git & GitHub</h3></div>
             </div>
         </div>
     </section>
 
-    <!-- Education -->
+    <!-- EDUCATION -->
     <section id="education">
-        <h2 class="section-title">My <span>Education</span></h2>
-        <div class="underline"></div>
+        <div class="container">
+            <h2 class="section-title">Education</h2>
 
-        <div class="education-card">
-            <h3>B.Sc. Mathematics with Computer Applications</h3>
-            <p>Dwaraka Doss Goverdhan Doss Vaishnav College</p>
-            <p>Arumbakkam, Chennai</p>
-            <p>Currently pursuing - Third Year</p>
+            <div class="info-card">
+                <h3>B.Sc. Mathematics with Computer Applications</h3>
+                <p>
+                    Dwaraka Doss Goverdhan Doss Vaishnav College,
+                    Arumbakkam, Chennai
+                </p>
+                <p>Final Year</p>
+            </div>
         </div>
     </section>
 
-    <!-- Projects -->
+    <!-- PROJECTS -->
     <section id="projects">
-        <h2 class="section-title">My <span>Projects</span></h2>
-        <div class="underline"></div>
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
 
-        <div class="projects-grid">
+            <div class="projects-grid">
 
-            <div class="project-card">
-                <h3>Heart Disease Prediction</h3>
+                <div class="project-card">
+                    <h3>Heart Disease Prediction</h3>
+                    <p>
+                        A machine learning project developed using
+                        Python and Random Forest Classifier to predict
+                        heart disease with 87.5% accuracy.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/monicabyte"
+                       target="_blank">GitHub Profile ↗</a>
+                </div>
 
-                <p>
-                    A machine learning project developed using
-                    Python and the Random Forest Classifier to
-                    predict heart disease based on dataset features.
-                </p>
+                <div class="project-card">
+                    <h3>Student Management System</h3>
+                    <p>
+                        A Java-based application developed to manage
+                        student information using MySQL and JDBC.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/monicabyte"
+                       target="_blank">GitHub Profile ↗</a>
+                </div>
 
-                <p><strong>Model Accuracy: 87.5%</strong></p>
+                <div class="project-card">
+                    <h3>Library Management System</h3>
+                    <p>
+                        A Java and MySQL-based application designed
+                        to manage books and library transactions.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/monicabyte"
+                       target="_blank">GitHub Profile ↗</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Java Practice Projects</h3>
+                    <p>
+                        A collection of Java programming exercises
+                        and beginner-level coding practice.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/monicabyte"
+                       target="_blank">GitHub Profile ↗</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Personal Portfolio Website</h3>
+                    <p>
+                        A responsive personal portfolio website
+                        created using HTML and CSS to showcase
+                        my skills and projects.
+                    </p>
+                    <a class="project-link"
+                       href="https://monicabyte.github.io/my-portfolio/"
+                       target="_blank">View Portfolio ↗</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Employee Management System</h3>
+                    <p>
+                        A responsive employee dashboard with
+                        employee records, add, edit, delete,
+                        search and local storage functionality.
+                    </p>
+                    <a class="project-link"
+                       href="https://github.com/monicabyte/Employee-Management-System"
+                       target="_blank">View on GitHub ↗</a>
+                </div>
 
             </div>
-
-
-            <div class="project-card">
-                <h3>Student Management System</h3>
-
-                <p>
-                    A Java-based Student Management System
-                    integrated with MySQL using JDBC.
-                    Includes student registration, search,
-                    marks management, attendance tracking
-                    and percentage calculations.
-                </p>
-
-                <a class="btn secondary"
-                   href="https://github.com/monicabyte/Student-Management-System"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View Project
-                </a>
-            </div>
-
-            <div class="project-card">
-                <h3>Library Management System</h3>
-
-                <p>
-                    A Java-based Library Management System
-                    integrated with MySQL using JDBC.
-                    Includes book management, book searching,
-                    issuing and returning books, and tracking
-                    issued book records.
-                </p>
-
-                <a class="btn secondary"
-                   href="https://github.com/monicabyte/Library-Management-System"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View Project
-                </a>
-            </div>
-
-
-            <div class="project-card">
-                <h3>Java Practice Projects</h3>
-
-                <p>
-                    A collection of beginner-level Java programs
-                    covering variables, operators, conditional
-                    statements, loops and basic calculations.
-                </p>
-
-                <a class="btn secondary"
-                   href="https://github.com/monicabyte/java-practice"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View Project
-                </a>
-            </div>
-
-            <div class="project-card">
-                <h3>Personal Portfolio Website</h3>
-
-                <p>
-                    A responsive personal portfolio website
-                    developed using HTML and CSS to showcase
-                    my technical skills, education and projects.
-                </p>
-            </div>
-
         </div>
     </section>
 
-    <!-- Training -->
+    <!-- TRAINING -->
     <section id="training">
-        <h2 class="section-title">Training & <span>Certifications</span></h2>
-        <div class="underline"></div>
+        <div class="container">
+            <h2 class="section-title">Training & Certifications</h2>
 
-        <div class="training-grid">
-
-            <div class="training-card">
-                <h3>Java Programming</h3>
-                <p>Core Essential Bootcamp</p>
-            </div>
-
-            <div class="training-card">
-                <h3>Data Science with Python</h3>
-                <p>Training Program - Enbott Technologies</p>
-            </div>
-
-            <div class="training-card">
-                <h3>Power BI Workshop</h3>
-                <p>Power BI Workshop Training</p>
-            </div>
-
-            <div class="training-card">
-                <h3>Intel Unnati</h3>
+            <div class="info-card">
+                <h3>Intel Unnati Data Centric Labs</h3>
                 <p>
-                    Data Centric Labs, Crescent Innovation
-                    and Incubation Council.
-                    <br>
-                    1 June - 15 June
+                    Crescent Innovation and Incubation Council
+                    | June 2026
                 </p>
             </div>
 
+            <div class="info-card">
+                <h3>Data Science with Python</h3>
+                <p>Training Program – Enbott Technologies</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Java Programming: Core Essential Bootcamp</h3>
+                <p>Java Programming Training</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Power BI Workshop</h3>
+                <p>Power BI Workshop Participation</p>
+            </div>
         </div>
     </section>
 
-    <!-- Contact -->
+    <!-- CONTACT -->
     <section id="contact">
-        <h2 class="section-title">Let's <span>Connect</span></h2>
-        <div class="underline"></div>
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
 
-        <p class="contact-text">
-            Thank you for visiting my portfolio.
-            Feel free to explore my profiles and projects.
-        </p>
+            <div class="contact-card">
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:monica638161@gmail.com">
+                        monica638161@gmail.com
+                    </a>
+                </p>
 
-        <div class="buttons">
-            <a class="btn primary"
-               href="https://github.com/monicabyte"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub
-            </a>
+                <p>
+                    <strong>LinkedIn:</strong>
+                    <a href="https://www.linkedin.com/in/monica-s-6423a53b2/"
+                       target="_blank">
+                        View LinkedIn Profile ↗
+                    </a>
+                </p>
 
-            <a class="btn secondary"
-               href="https://www.linkedin.com/in/monica-subramani-6423a53b2"
-               target="_blank"
-               rel="noopener noreferrer">
-                LinkedIn
-            </a>
+                <p>
+                    <strong>GitHub:</strong>
+                    <a href="https://github.com/monicabyte"
+                       target="_blank">
+                        github.com/monicabyte ↗
+                    </a>
+                </p>
+            </div>
         </div>
     </section>
 
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 Monica S. | Software Developer Portfolio</p>
-        <p>Designed and developed by Monica S.</p>
+        <p>
+            © 2026 <span>Monica S.</span> | Designed with passion.
+        </p>
     </footer>
 
 </body>
